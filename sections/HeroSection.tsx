@@ -93,13 +93,13 @@ export default function HeroSection() {
         </div>
 
         {/* Right — Hero Image */}
-        <div className="relative order-1 lg:order-2 min-h-[42vh] sm:min-h-[50vh] lg:min-h-0 lg:h-auto border-b lg:border-b-0 lg:border-l border-border bg-dark-elevated overflow-hidden">
+        <div className="relative order-1 lg:order-2 min-h-[42vh] sm:min-h-[50vh] lg:min-h-0 lg:h-auto border-b lg:border-b-0 lg:border-l border-border overflow-hidden">
           <Image 
             src="/images/hero-image-cedar.png" 
             alt="Handcrafted cedar wood crafts" 
             fill 
             priority
-            className="object-cover object-center"
+            className="object-contain object-center"
             sizes="(max-width: 1024px) 100vw, 50vw"
           />
           {/* Stats strip */}
