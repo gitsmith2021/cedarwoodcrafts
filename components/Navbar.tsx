@@ -27,7 +27,7 @@ export default function Navbar() {
       let current = "";
       for (const section of sections) {
         const element = document.getElementById(section);
-        if (element && window.scrollY >= element.offsetTop - 120) {
+        if (element && element.getBoundingClientRect().top <= 120) {
           current = section;
         }
       }
@@ -41,13 +41,17 @@ export default function Navbar() {
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     setMobileMenuOpen(false);
-    const target = document.querySelector(href);
-    if (target) {
-      window.scrollTo({
-        top: (target as HTMLElement).offsetTop - 80,
-        behavior: "smooth",
-      });
-    }
+    
+    setTimeout(() => {
+      const target = document.querySelector(href);
+      if (target) {
+        const top = target.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({
+          top,
+          behavior: "smooth",
+        });
+      }
+    }, 100);
   };
 
   return (
