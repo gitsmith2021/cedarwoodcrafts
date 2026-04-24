@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
-import WoodMediaPlaceholder from "@/components/WoodMediaPlaceholder";
+import Image from "next/image";
 
 export default function HeroSection() {
   const handleScroll = (href: string) => {
@@ -92,9 +92,16 @@ export default function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Right — Local wood placeholder (replace with your photography when ready) */}
-        <div className="relative order-1 lg:order-2 min-h-[42vh] sm:min-h-[50vh] lg:min-h-0 lg:h-auto border-b lg:border-b-0 lg:border-l border-border">
-          <WoodMediaPlaceholder variant="hero" alt="Hero area — wood texture placeholder for your photography" />
+        {/* Right — Hero Image */}
+        <div className="relative order-1 lg:order-2 min-h-[42vh] sm:min-h-[50vh] lg:min-h-0 lg:h-auto border-b lg:border-b-0 lg:border-l border-border bg-dark-elevated overflow-hidden">
+          <Image 
+            src="/images/hero-image-cedar.png" 
+            alt="Handcrafted cedar wood crafts" 
+            fill 
+            priority
+            className="object-cover object-center"
+            sizes="(max-width: 1024px) 100vw, 50vw"
+          />
           {/* Stats strip */}
           <div className="absolute bottom-0 left-0 right-0 bg-zinc-950/90 border-t border-white/10 backdrop-blur-sm">
             <div className="grid grid-cols-3 divide-x divide-white/10">
