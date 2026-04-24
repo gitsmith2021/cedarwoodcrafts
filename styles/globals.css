@@ -1,0 +1,90 @@
+@import "@fontsource/dancing-script/400.css";
+@import "@fontsource/dancing-script/500.css";
+@import "@fontsource/dancing-script/600.css";
+@import "@fontsource/dancing-script/700.css";
+@import "@fontsource/lora/400.css";
+@import "@fontsource/lora/400-italic.css";
+@import "@fontsource/lora/500.css";
+@import "@fontsource/lora/500-italic.css";
+@import "@fontsource/lora/600.css";
+@import "@fontsource/lora/600-italic.css";
+@import "@fontsource/lora/700.css";
+@import "@fontsource/lora/700-italic.css";
+
+@import "tailwindcss";
+
+/* Default (dark) — matches next-themes defaultTheme="dark" when class is "dark" or unset */
+html {
+  --bg-page: #0c0c0c;
+  --bg-card: #141414;
+  --bg-elevated: #1c1c1c;
+  --text-primary: #f2ede8;
+  --text-muted: #6b6b6b;
+  --text-warm: #e8ded3;
+  --border-color: #2a2a2a;
+  --border-light: #e0d6ca;
+}
+
+html.light {
+  --bg-page: #faf8f4;
+  --bg-card: #f1ebe3;
+  --bg-elevated: #e9e2d8;
+  --text-primary: #121110;
+  --text-muted: #5a534c;
+  --text-warm: #3d3832;
+  --border-color: #d2cac0;
+  --border-light: #c4bbb0;
+}
+
+@theme {
+  --color-dark: var(--bg-page);
+  --color-dark-card: var(--bg-card);
+  --color-dark-elevated: var(--bg-elevated);
+  --color-cream: var(--text-primary);
+  --color-warm: var(--text-warm);
+  --color-muted: var(--text-muted);
+  --color-border: var(--border-color);
+  --color-border-light: var(--border-light);
+  --color-accent: #c8a96a;
+  --color-accent-dim: #a68b52;
+  --color-ink: #0c0c0c;
+  --color-chalk: #f2ede8;
+  --color-error: #e54d4d;
+
+  /* Titles: Dancing Script — https://fonts.google.com/specimen/Dancing+Script */
+  --font-heading: "Dancing Script", ui-serif, Georgia, "Times New Roman", serif;
+  /* Body & UI copy: Lora — https://fonts.google.com/specimen/Lora */
+  --font-body: "Lora", ui-serif, Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body bg-dark text-cream;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading text-cream;
+  }
+
+  ::selection {
+    background: #c8a96a;
+    color: #0c0c0c;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
